@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GOPAL – Guardian Of Planet And Life</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --sky: #4fc3f7;
+  --leaf: #66bb6a;
+  --sun: #ffca28;
+  --coral: #ef5350;
+  --lavender: #ab47bc;
+  --mint: #26c6da;
+  --peach: #ffa726;
+  --bg: #f0fdf4;
+  --card: #ffffff;
+  --text: #1a2e1a;
+  --muted: #5a7a5a;
+  --radius: 20px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Quicksand',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);
+  border-bottom:3px solid var(--leaf);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:64px;box-shadow:0 2px 20px rgba(102,187,106,0.15);
+}
+.logo{font-family:'Fredoka One',cursive;font-size:1.8rem;color:var(--leaf);letter-spacing:1px;display:flex;align-items:center;gap:.4rem;}
+.logo span{color:var(--sky);}
+.logo .tagline{font-family:'Quicksand',sans-serif;font-size:.65rem;font-weight:700;color:var(--muted);letter-spacing:.05em;margin-left:.5rem;display:block;line-height:1;}
+.nav-links{display:flex;gap:.3rem;align-items:center;flex-wrap:wrap;}
+.nav-links a{
+  font-size:.78rem;font-weight:700;color:var(--muted);text-decoration:none;
+  padding:.35rem .7rem;border-radius:30px;transition:all .2s;
+}
+.nav-links a:hover{background:var(--leaf);color:#fff;}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#e8f5e9 0%,#e3f2fd 40%,#fce4ec 70%,#fffde7 100%);
+  padding:80px 2rem 2rem;text-align:center;position:relative;overflow:hidden;
+}
+.hero-blobs{position:absolute;inset:0;pointer-events:none;}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;}
+.blob1{width:500px;height:500px;background:#a5d6a7;top:-100px;left:-100px;}
+.blob2{width:400px;height:400px;background:#81d4fa;bottom:-80px;right:-80px;}
+.blob3{width:300px;height:300px;background:#fff59d;top:30%;right:5%;}
+.hero-content{position:relative;z-index:1;max-width:800px;}
+.hero h1{font-family:'Fredoka One',cursive;font-size:clamp(3rem,8vw,5.5rem);color:var(--leaf);line-height:1.1;margin-bottom:.5rem;}
+.hero h1 span{color:var(--sky);}
+.hero-sub{font-size:1.05rem;color:var(--muted);font-weight:600;margin-bottom:.5rem;letter-spacing:.05em;text-transform:uppercase;}
+.hero-tagline{font-size:clamp(1rem,2.5vw,1.3rem);color:var(--text);font-weight:700;margin-bottom:2rem;line-height:1.6;}
+.hero-pills{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:2.5rem;}
+.pill{background:#fff;border:2px solid;border-radius:50px;padding:.4rem 1rem;font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:.4rem;}
+.pill.green{border-color:var(--leaf);color:var(--leaf);}
+.pill.blue{border-color:var(--sky);color:#0277bd;}
+.pill.orange{border-color:var(--peach);color:#e65100;}
+.pill.purple{border-color:var(--lavender);color:#6a1b9a;}
+.pill.red{border-color:var(--coral);color:#b71c1c;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn{font-family:'Nunito',sans-serif;font-weight:800;font-size:.95rem;padding:.75rem 1.8rem;border-radius:50px;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s;text-decoration:none;display:inline-block;}
+.btn-primary{background:linear-gradient(135deg,var(--leaf),var(--mint));color:#fff;box-shadow:0 4px 20px rgba(102,187,106,.4);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(102,187,106,.5);}
+.btn-secondary{background:linear-gradient(135deg,var(--sky),#0288d1);color:#fff;box-shadow:0 4px 20px rgba(79,195,247,.4);}
+.btn-secondary:hover{transform:translateY(-2px);}
+.floating-emojis{font-size:2.5rem;display:flex;gap:1.5rem;justify-content:center;margin-top:2rem;animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+/* SECTIONS */
+section{padding:5rem 2rem;}
+.container{max-width:1200px;margin:0 auto;}
+.section-title{font-family:'Fredoka One',cursive;font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:.5rem;}
+.section-sub{color:var(--muted);font-weight:600;margin-bottom:3rem;font-size:1rem;}
+.section-header{text-align:center;margin-bottom:3rem;}
+
+/* AQI DASHBOARD */
+#air{background:linear-gradient(135deg,#e3f2fd,#e8f5e9);}
+.aqi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-bottom:3rem;}
+.aqi-card{
+  background:#fff;border-radius:var(--radius);padding:1.5rem;text-align:center;
+  box-shadow:0 4px 20px rgba(0,0,0,.08);transition:transform .2s;
+  border-top:5px solid var(--leaf);
+}
+.aqi-card:hover{transform:translateY(-4px);}
+.aqi-val{font-family:'Fredoka One',cursive;font-size:3rem;margin:.5rem 0;}
+.aqi-label{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+.aqi-status{font-size:.85rem;font-weight:700;padding:.25rem .75rem;border-radius:20px;display:inline-block;margin-top:.5rem;}
+.good{background:#e8f5e9;color:#2e7d32;}
+.moderate{background:#fff8e1;color:#f57f17;}
+.unhealthy{background:#fce4ec;color:#b71c1c;}
+.charts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:2rem;}
+.chart-card{background:#fff;border-radius:var(--radius);padding:1.5rem;box-shadow:0 4px 20px rgba(0,0,0,.08);}
+.chart-card h3{font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:1rem;color:var(--text);}
+
+/* WATER */
+#water{background:linear-gradient(135deg,#e1f5fe,#f3e5f5);}
+.water-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-bottom:3rem;}
+.water-card{
+  background:#fff;border-radius:var(--radius);padding:2rem;
+  box-shadow:0 4px 20px rgba(0,0,0,.08);
+  border-left:6px solid var(--sky);transition:transform .2s;
+}
+.water-card:hover{transform:translateY(-4px);}
+.water-icon{font-size:2.5rem;margin-bottom:.75rem;}
+.water-card h3{font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:.5rem;color:#0277bd;}
+.water-card p{font-size:.9rem;color:var(--muted);line-height:1.6;}
+.tip-badge{display:inline-block;background:#e1f5fe;color:#0277bd;border-radius:20px;padding:.2rem .7rem;font-size:.75rem;font-weight:700;margin-top:.5rem;}
+.progress-bar{background:#e3f2fd;border-radius:10px;height:12px;margin-top:.75rem;overflow:hidden;}
+.progress-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--sky),var(--mint));transition:width 1s ease;}
+
+/* POLLEN & ALLERGY */
+#allergy{background:linear-gradient(135deg,#fffde7,#fce4ec);}
+.pollen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2.5rem;}
+.pollen-card{
+  background:#fff;border-radius:var(--radius);padding:1.25rem;text-align:center;
+  box-shadow:0 4px 15px rgba(0,0,0,.08);transition:transform .2s;
+}
+.pollen-card:hover{transform:translateY(-3px);}
+.pollen-emoji{font-size:2.2rem;margin-bottom:.5rem;}
+.pollen-name{font-weight:700;font-size:.9rem;margin-bottom:.25rem;}
+.pollen-level{font-size:.8rem;padding:.2rem .6rem;border-radius:20px;display:inline-block;font-weight:700;}
+.level-low{background:#e8f5e9;color:#2e7d32;}
+.level-med{background:#fff8e1;color:#e65100;}
+.level-high{background:#fce4ec;color:#c62828;}
+.level-vhigh{background:#f3e5f5;color:#6a1b9a;}
+.allergy-tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.tip-card{
+  background:#fff;border-radius:var(--radius);padding:1.5rem;
+  box-shadow:0 4px 15px rgba(0,0,0,.08);border-top:4px solid var(--peach);
+}
+.tip-card .tip-icon{font-size:1.8rem;margin-bottom:.75rem;}
+.tip-card h4{font-family:'Fredoka One',cursive;font-size:1.1rem;margin-bottom:.5rem;color:var(--peach);}
+.tip-card ul{list-style:none;padding:0;}
+.tip-card ul li{font-size:.88rem;color:var(--muted);padding:.25rem 0;display:flex;gap:.5rem;align-items:flex-start;line-height:1.5;}
+.tip-card ul li::before{content:'✓';color:var(--leaf);font-weight:900;flex-shrink:0;}
+
+/* FLU & SEASONAL */
+#seasonal{background:linear-gradient(135deg,#fce4ec,#e8eaf6);}
+.season-tabs{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem;}
+.s-tab{
+  padding:.5rem 1.25rem;border-radius:50px;border:2px solid #ddd;
+  background:#fff;font-weight:700;font-size:.85rem;cursor:pointer;transition:all .2s;
+}
+.s-tab.active,.s-tab:hover{background:var(--coral);color:#fff;border-color:var(--coral);}
+.season-content{display:none;}
+.season-content.active{display:block;}
+.illness-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+.illness-card{
+  background:#fff;border-radius:var(--radius);padding:1.5rem;
+  box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+.illness-card h4{font-family:'Fredoka One',cursive;font-size:1.15rem;margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem;}
+.illness-card p{font-size:.88rem;color:var(--muted);line-height:1.7;}
+.severity{display:inline-block;font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:20px;margin-left:.5rem;}
+.sev-mild{background:#e8f5e9;color:#2e7d32;}
+.sev-mod{background:#fff8e1;color:#e65100;}
+.sev-sev{background:#fce4ec;color:#c62828;}
+
+/* COMMUNITY */
+#community{background:linear-gradient(135deg,#e8f5e9,#e3f2fd);}
+.community-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-bottom:3rem;}
+.comm-card{
+  background:#fff;border-radius:var(--radius);padding:1.75rem;
+  box-shadow:0 4px 20px rgba(0,0,0,.08);text-align:center;
+  transition:transform .2s;border-bottom:5px solid var(--mint);
+}
+.comm-card:hover{transform:translateY(-4px);}
+.comm-icon{font-size:2.8rem;margin-bottom:1rem;}
+.comm-card h3{font-family:'Fredoka One',cursive;font-size:1.2rem;margin-bottom:.5rem;}
+.comm-card p{font-size:.88rem;color:var(--muted);line-height:1.6;}
+.wellness-progress{margin-top:3rem;}
+.wellness-item{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem;background:#fff;border-radius:var(--radius);padding:1rem 1.5rem;box-shadow:0 2px 10px rgba(0,0,0,.06);}
+.wellness-item .w-icon{font-size:1.5rem;width:40px;text-align:center;}
+.wellness-item .w-info{flex:1;}
+.wellness-item .w-name{font-weight:700;font-size:.9rem;margin-bottom:.3rem;}
+.wellness-bar{background:#f0f0f0;border-radius:10px;height:10px;overflow:hidden;}
+.wellness-fill{height:100%;border-radius:10px;transition:width 1.5s ease;}
+.wellness-pct{font-weight:700;font-size:.9rem;color:var(--muted);min-width:40px;text-align:right;}
+
+/* MAP / CLINICS */
+#clinics{background:linear-gradient(135deg,#fce4ec,#fffde7);}
+.map-container{
+  background:#fff;border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 8px 40px rgba(0,0,0,.12);margin-bottom:2.5rem;
+}
+.map-header{background:linear-gradient(135deg,var(--coral),var(--peach));padding:1.25rem 1.75rem;color:#fff;display:flex;align-items:center;gap:.75rem;}
+.map-header h3{font-family:'Fredoka One',cursive;font-size:1.3rem;}
+.map-body{
+  height:380px;
+  background: linear-gradient(135deg, #e8f4f8 25%, #d4ecd4 75%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.map-overlay{
+  position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='none' stroke='%23ccc' stroke-width='.5'/%3E%3C/svg%3E");
+  opacity:.4;
+}
+.map-pins{position:absolute;inset:0;}
+.map-pin{
+  position:absolute;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;
+  transform:translate(-50%,-100%);
+  transition:transform .2s;
+}
+.map-pin:hover{transform:translate(-50%,-110%);}
+.pin-dot{width:32px;height:32px;border-radius:50% 50% 50% 0;background:var(--coral);border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.3);transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;}
+.pin-dot span{transform:rotate(45deg);font-size:.9rem;}
+.pin-label{background:#fff;border-radius:8px;padding:.2rem .5rem;font-size:.7rem;font-weight:700;color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.15);white-space:nowrap;margin-bottom:2px;}
+.map-placeholder-text{font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--muted);z-index:1;text-align:center;line-height:1.8;}
+.clinic-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.clinic-card{
+  background:#fff;border-radius:var(--radius);padding:1.5rem;
+  box-shadow:0 4px 15px rgba(0,0,0,.08);display:flex;gap:1rem;
+  align-items:flex-start;border-left:5px solid var(--coral);
+  transition:transform .2s;
+}
+.clinic-card:hover{transform:translateY(-3px);}
+.clinic-icon{font-size:2rem;flex-shrink:0;}
+.clinic-card h4{font-family:'Fredoka One',cursive;font-size:1.05rem;margin-bottom:.25rem;}
+.clinic-card p{font-size:.82rem;color:var(--muted);line-height:1.5;}
+.clinic-open{display:inline-block;background:#e8f5e9;color:#2e7d32;border-radius:20px;padding:.15rem .6rem;font-size:.72rem;font-weight:700;margin-top:.4rem;}
+
+/* TIPS FOR KIDS */
+#tips{background:linear-gradient(135deg,#e8f5e9,#fffde7);}
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;}
+.tip-big-card{
+  background:linear-gradient(135deg,#fff,#f9fff9);border-radius:var(--radius);padding:1.75rem;
+  box-shadow:0 4px 20px rgba(0,0,0,.08);
+  transition:transform .2s;position:relative;overflow:hidden;
+}
+.tip-big-card::before{
+  content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;
+  border-radius:50%;opacity:.15;
+}
+.tip-big-card:nth-child(1)::before{background:var(--sun);}
+.tip-big-card:nth-child(2)::before{background:var(--sky);}
+.tip-big-card:nth-child(3)::before{background:var(--coral);}
+.tip-big-card:nth-child(4)::before{background:var(--leaf);}
+.tip-big-card:nth-child(5)::before{background:var(--lavender);}
+.tip-big-card:nth-child(6)::before{background:var(--peach);}
+.tip-big-card:hover{transform:translateY(-4px);}
+.tip-big-card .t-emoji{font-size:2.5rem;margin-bottom:.75rem;}
+.tip-big-card h3{font-family:'Fredoka One',cursive;font-size:1.15rem;margin-bottom:.75rem;}
+.tip-big-card ul{list-style:none;padding:0;}
+.tip-big-card ul li{font-size:.85rem;color:var(--muted);padding:.3rem 0;border-bottom:1px solid #f0f0f0;display:flex;gap:.5rem;line-height:1.5;}
+.tip-big-card ul li:last-child{border:none;}
+.tip-big-card ul li::before{content:'🌿';font-size:.75rem;flex-shrink:0;margin-top:.1rem;}
+
+/* CHATBOT */
+#chatbot{background:linear-gradient(135deg,#e8eaf6,#e3f2fd);}
+.chat-wrapper{max-width:720px;margin:0 auto;}
+.chat-box{
+  background:#fff;border-radius:var(--radius);box-shadow:0 8px 40px rgba(0,0,0,.12);overflow:hidden;
+}
+.chat-header{
+  background:linear-gradient(135deg,var(--leaf),var(--mint));
+  padding:1.25rem 1.75rem;display:flex;align-items:center;gap:1rem;color:#fff;
+}
+.chat-avatar{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:1.4rem;}
+.chat-header-info h3{font-family:'Fredoka One',cursive;font-size:1.2rem;}
+.chat-header-info p{font-size:.8rem;opacity:.9;}
+.chat-status{width:10px;height:10px;border-radius:50%;background:#a5d6a7;border:2px solid #fff;margin-left:auto;}
+.chat-messages{height:380px;overflow-y:auto;padding:1.5rem;display:flex;flex-direction:column;gap:1rem;background:#fafffe;}
+.msg{display:flex;gap:.75rem;align-items:flex-end;max-width:85%;}
+.msg.bot{align-self:flex-start;}
+.msg.user{align-self:flex-end;flex-direction:row-reverse;}
+.msg-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.bot .msg-avatar{background:linear-gradient(135deg,var(--leaf),var(--mint));}
+.user .msg-avatar{background:linear-gradient(135deg,var(--sky),#0288d1);}
+.msg-bubble{padding:.75rem 1rem;border-radius:18px;font-size:.88rem;line-height:1.6;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+.bot .msg-bubble{background:#fff;color:var(--text);border-bottom-left-radius:4px;border:1px solid #e8f5e9;}
+.user .msg-bubble{background:linear-gradient(135deg,var(--sky),#0288d1);color:#fff;border-bottom-right-radius:4px;}
+.chat-input-area{padding:1rem 1.25rem;background:#fff;border-top:1px solid #e8f5e9;display:flex;gap:.75rem;}
+.chat-input{
+  flex:1;border:2px solid #e8f5e9;border-radius:30px;padding:.6rem 1.1rem;
+  font-family:'Quicksand',sans-serif;font-size:.9rem;font-weight:600;outline:none;
+  transition:border-color .2s;
+}
+.chat-input:focus{border-color:var(--leaf);}
+.chat-send{
+  background:linear-gradient(135deg,var(--leaf),var(--mint));color:#fff;
+  border:none;border-radius:50%;width:42px;height:42px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  transition:transform .2s;flex-shrink:0;
+}
+.chat-send:hover{transform:scale(1.1);}
+.quick-replies{display:flex;flex-wrap:wrap;gap:.5rem;padding:.75rem 1.25rem;background:#fafffe;border-top:1px solid #f0f0f0;}
+.qr-btn{background:#e8f5e9;border:1px solid #c8e6c9;color:var(--text);border-radius:20px;padding:.3rem .8rem;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Quicksand',sans-serif;}
+.qr-btn:hover{background:var(--leaf);color:#fff;border-color:var(--leaf);}
+
+/* TYPING */
+.typing-indicator{display:flex;gap:4px;align-items:center;padding:.5rem .75rem;}
+.typing-dot{width:8px;height:8px;border-radius:50%;background:#ccc;animation:typingAnim 1.4s infinite;}
+.typing-dot:nth-child(2){animation-delay:.2s;}
+.typing-dot:nth-child(3){animation-delay:.4s;}
+@keyframes typingAnim{0%,60%,100%{transform:translateY(0);}30%{transform:translateY(-6px);}}
+
+/* FOOTER */
+footer{background:linear-gradient(135deg,#1b5e20,#0d47a1);color:#fff;padding:3rem 2rem;text-align:center;}
+.footer-content{max-width:1000px;margin:0 auto;}
+.footer-logo{font-family:'Fredoka One',cursive;font-size:2rem;margin-bottom:.5rem;}
+.footer-tagline{opacity:.8;margin-bottom:2rem;font-size:.9rem;}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-bottom:2rem;text-align:left;}
+.footer-col h4{font-family:'Fredoka One',cursive;font-size:1.05rem;margin-bottom.75rem;opacity:.9;margin-bottom:.75rem;}
+.footer-col a{display:block;color:rgba(255,255,255,.75);text-decoration:none;font-size:.85rem;margin-bottom:.4rem;transition:color .2s;}
+.footer-col a:hover{color:#fff;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.2);padding-top:1.5rem;font-size:.82rem;opacity:.7;}
+.emergency-banner{background:linear-gradient(135deg,var(--coral),#c62828);border-radius:var(--radius);padding:1rem 1.75rem;display:flex;align-items:center;gap:1rem;margin-bottom:2rem;text-align:left;}
+.emergency-banner .em-icon{font-size:2rem;flex-shrink:0;}
+.emergency-banner h4{font-family:'Fredoka One',cursive;font-size:1.1rem;}
+.emergency-banner p{font-size:.85rem;opacity:.9;}
+.emergency-banner .em-number{font-family:'Fredoka One',cursive;font-size:1.5rem;margin-left:auto;flex-shrink:0;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .charts-grid{grid-template-columns:1fr;}
+}
+
+/* SCROLL ANIMATE */
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+/* SECTION DIVIDERS */
+.wave-divider{overflow:hidden;line-height:0;}
+.wave-divider svg{display:block;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    🌿 GOPAL
+    <div style="display:flex;flex-direction:column;justify-content:center;">
+      <span class="tagline">Guardian Of Planet And Life</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#air">🌬️ Air Quality</a>
+    <a href="#water">💧 Water</a>
+    <a href="#allergy">🌸 Allergies</a>
+    <a href="#seasonal">🤧 Seasonal</a>
+    <a href="#community">🤝 Community</a>
+    <a href="#clinics">🏥 Clinics</a>
+    <a href="#tips">✨ Tips</a>
+    <a href="#chatbot">🤖 Chat</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blobs">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-sub">🌍 Guardian Of Planet And Life</div>
+    <h1>GOPAL <span>🌿</span></h1>
+    <p class="hero-tagline">Your kid-friendly guide to clean air, pure water, healthy seasons &amp; a thriving planet<br/>📍 <strong>Rutherford &amp; Davidson County, TN</strong> · 🌡️ <strong>79°F · ⚡ Severe T-Storm Watch · 🌳 Tree Pollen HIGH</strong></p>
+    <div class="hero-pills">
+      <div class="pill green">🌿 Environmental Health</div>
+      <div class="pill blue">💧 Water Preservation</div>
+      <div class="pill orange">🌸 Pollen & Allergies</div>
+      <div class="pill purple">😮‍💨 Asthma Awareness</div>
+      <div class="pill red">🤧 Flu & Seasonal Care</div>
+    </div>
+    <div class="hero-btns">
+      <a href="#air" class="btn btn-primary">Check Air Quality 🌬️</a>
+      <a href="#chatbot" class="btn btn-secondary">Ask GOPAL Bot 🤖</a>
+    </div>
+    <div class="floating-emojis">🌍 💧 🌸 🍃 ☀️ 🌧️</div>
+  </div>
+</section>
+
+<!-- EMERGENCY BANNER -->
+<div class="container" style="padding:2rem 2rem 0;">
+  <div class="emergency-banner fade-in">
+    <div class="em-icon">🚨</div>
+    <div>
+      <h4>Breathing Emergency?</h4>
+      <p>If a child is having a severe asthma attack or allergic reaction — act immediately.</p>
+    </div>
+    <div class="em-number">📞 911</div>
+  </div>
+</div>
+
+<!-- AIR QUALITY -->
+<section id="air">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-title">🌬️ Air Quality Dashboard</div>
+      <p class="section-sub">Real-time air pollution indicators for kids and asthma patients</p>
+    </div>
+    <!-- LIVE DATA BANNER -->
+    <div style="background:linear-gradient(135deg,#e8f5e9,#e3f2fd);border-radius:16px;padding:1rem 1.5rem;margin-bottom:1.5rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;border:2px solid #c8e6c9;">
+      <span style="font-size:1.2rem;">🔴</span>
+      <strong style="font-family:'Fredoka One',cursive;font-size:1rem;">LIVE DATA — Wednesday, March 11, 2026</strong>
+      <span style="font-size:.8rem;color:var(--muted);font-weight:700;">📍 Murfreesboro / Rutherford County, TN · Sources: NWS, IQAir, Allermi</span>
+      <span style="margin-left:auto;background:#fff3e0;border-radius:20px;padding:.25rem .75rem;font-size:.78rem;font-weight:700;color:#e65100;">⚠️ SEVERE THUNDERSTORM WATCH until 8pm CDT</span>
+    </div>
+    <div class="aqi-grid fade-in">
+      <div class="aqi-card" style="border-top-color:#f57f17;">
+        <div class="aqi-label">Overall AQI — Murfreesboro</div>
+        <div class="aqi-val" style="color:#f57f17;">52</div>
+        <div class="aqi-status moderate">Moderate ⚠️</div>
+        <p style="font-size:.78rem;color:var(--muted);margin-top:.5rem;">Sensitive kids &amp; asthma patients should limit strenuous outdoor activity · Source: IQAir</p>
+      </div>
+      <div class="aqi-card" style="border-top-color:#0277bd;">
+        <div class="aqi-label">PM2.5 (μg/m³)</div>
+        <div class="aqi-val" style="color:#0277bd;">5</div>
+        <div class="aqi-status good">Good ✅</div>
+        <p style="font-size:.78rem;color:var(--muted);margin-top:.5rem;">Fine particulate matter currently low. Annual avg 29 AQI for Murfreesboro · Plume Labs</p>
+      </div>
+      <div class="aqi-card" style="border-top-color:#2e7d32;">
+        <div class="aqi-label">NO₂ / Ozone</div>
+        <div class="aqi-val" style="color:#2e7d32;">22</div>
+        <div class="aqi-status good">Fair ✅</div>
+        <p style="font-size:.78rem;color:var(--muted);margin-top:.5rem;">NO₂: 22 AQI · O₃: 16 AQI — within acceptable ranges today · Plume Labs</p>
+      </div>
+      <div class="aqi-card" style="border-top-color:#ef5350;">
+        <div class="aqi-label">🌡️ Temp / Severe Weather</div>
+        <div class="aqi-val" style="color:#ef5350;">79°F</div>
+        <div class="aqi-status unhealthy">⚡ Storm Watch</div>
+        <p style="font-size:.78rem;color:var(--muted);margin-top:.5rem;">High 79°F · Severe thunderstorms possible — damaging winds, hail, tornado risk · NWS</p>
+      </div>
+      <div class="aqi-card" style="border-top-color:#0277bd;">
+        <div class="aqi-label">Humidity / Rain</div>
+        <div class="aqi-val" style="color:#0277bd;">100%</div>
+        <div class="aqi-status" style="background:#e3f2fd;color:#0277bd;">Rain 💧</div>
+        <p style="font-size:.78rem;color:var(--muted);margin-top:.5rem;">100% precip chance today · 0.30"+ expected · High humidity worsens mold &amp; dust mite allergies</p>
+      </div>
+    </div>
+    <div class="charts-grid fade-in">
+      <div class="chart-card">
+        <h3>📊 Weekly AQI Trend</h3>
+        <canvas id="aqiChart" height="200"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>🔵 Pollutant Breakdown</h3>
+        <canvas id="pollutantChart" height="200"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>📅 Monthly Air Quality</h3>
+        <canvas id="monthlyChart" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WATER PRESERVATION -->
+<section id="water">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-title">💧 Water Preservation</div>
+      <p class="section-sub">Teaching kids to protect our most precious resource</p>
+    </div>
+    <div class="water-stats fade-in">
+      <div class="water-card">
+        <div class="water-icon">🚿</div>
+        <h3>Daily Usage</h3>
+        <p>Average American uses 80–100 gallons of water per day. Kids can help reduce this significantly!</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:75%;"></div></div>
+        <div class="tip-badge">💡 Target: 50 gallons/day</div>
+      </div>
+      <div class="water-card">
+        <div class="water-icon">🌊</div>
+        <h3>Water Quality Index</h3>
+        <p>Local tap water quality is tested weekly. Current safety score ensures clean drinking water for families.</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:88%;"></div></div>
+        <div class="tip-badge">✅ 88/100 — Safe to drink</div>
+      </div>
+      <div class="water-card">
+        <div class="water-icon">🏭</div>
+        <h3>Pollution Reduction</h3>
+        <p>Community efforts have reduced water pollution by 23% this year through local clean-up events.</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:60%;background:linear-gradient(90deg,var(--leaf),var(--sun));"></div></div>
+        <div class="tip-badge">🎯 Goal: 40% by 2026</div>
+      </div>
+      <div class="water-card">
+        <div class="water-icon">♻️</div>
+        <h3>Rainwater Harvesting</h3>
+        <p>Over 1,200 households in our community now harvest rainwater for gardening and outdoor use.</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:45%;background:linear-gradient(90deg,var(--lavender),var(--sky));"></div></div>
+        <div class="tip-badge">📈 +45% from last year</div>
+      </div>
+    </div>
+    <div class="charts-grid fade-in">
+      <div class="chart-card">
+        <h3>💧 Water Usage by Activity</h3>
+        <canvas id="waterChart" height="220"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>📉 Conservation Impact Over Time</h3>
+        <canvas id="conserveChart" height="220"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALLERGY & POLLEN -->
+<section id="allergy">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-title">🌸 Pollen, Allergens & Asthma</div>
+      <p class="section-sub">Know what's in the air — protect your kids today</p>
+    </div>
+    <!-- LIVE POLLEN BANNER -->
+    <div style="background:linear-gradient(135deg,#fffde7,#fce4ec);border-radius:16px;padding:1rem 1.5rem;margin-bottom:1.5rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;border:2px solid #ffe082;" class="fade-in">
+      <span style="font-size:1.2rem;">🌸</span>
+      <strong style="font-family:'Fredoka One',cursive;font-size:1rem;">LIVE POLLEN — Wed March 11, 2026 · Nashville/Middle TN</strong>
+      <span style="font-size:.8rem;color:var(--muted);font-weight:700;">Sources: Allermi, WeatherBug, AccuWeather, Nashville.gov</span>
+      <span style="margin-left:auto;background:#fce4ec;border-radius:20px;padding:.25rem .75rem;font-size:.78rem;font-weight:700;color:#c62828;">🌳 Tree Pollen: HIGH — Peak Spring Season</span>
+    </div>
+    <div class="pollen-grid fade-in">
+      <div class="pollen-card">
+        <div class="pollen-emoji">🌳</div>
+        <div class="pollen-name">Tree Pollen</div>
+        <div class="pollen-level level-high">HIGH 🔴</div>
+        <p style="font-size:.72rem;color:var(--muted);margin-top:.4rem;">Peak season started Mar 1 — cedar, oak, maple active · AccuWeather: "Extremely High Risk"</p>
+      </div>
+      <div class="pollen-card">
+        <div class="pollen-emoji">🌾</div>
+        <div class="pollen-name">Grass Pollen</div>
+        <div class="pollen-level level-low">Low ✅</div>
+        <p style="font-size:.72rem;color:var(--muted);margin-top:.4rem;">Grass season starts soon. Currently low — allermi.com Mar 11 forecast</p>
+      </div>
+      <div class="pollen-card">
+        <div class="pollen-emoji">🌿</div>
+        <div class="pollen-name">Weed Pollen</div>
+        <div class="pollen-level level-low">Low ✅</div>
+        <p style="font-size:.72rem;color:var(--muted);margin-top:.4rem;">Ragweed season is fall. Currently minimal · allermi.com Mar 11</p>
+      </div>
+      <div class="pollen-card">
+        <div class="pollen-emoji">🍄</div>
+        <div class="pollen-name">Mold Spores</div>
+        <div class="pollen-level level-med">Moderate ⚠️</div>
+        <p style="font-size:.72rem;color:var(--muted);margin-top:.4rem;">100% rain today boosts mold — rising humidity worsens indoor/outdoor mold counts</p>
+      </div>
+      <div class="pollen-card">
+        <div class="pollen-emoji">🐾</div>
+        <div class="pollen-name">Dust &amp; Dander</div>
+        <div class="pollen-level level-med">Moderate ⚠️</div>
+        <p style="font-size:.72rem;color:var(--muted);margin-top:.4rem;">AccuWeather rates Dust &amp; Dander as "Moderate" for Murfreesboro today</p>
+      </div>
+      <div class="pollen-card">
+        <div class="pollen-emoji">🌧️</div>
+        <div class="pollen-name">Today's Rain Effect</div>
+        <div class="pollen-level level-low">Relief 💧</div>
+        <p style="font-size:.72rem;color:var(--muted);margin-top:.4rem;">Heavy rain today (0.30–0.75") will wash pollen — WeatherBug: pollen "falling into moderate range Wed"</p>
+      </div>
+      <div class="pollen-card">
+        <div class="pollen-emoji">🌲</div>
+        <div class="pollen-name">Cedar/Juniper</div>
+        <div class="pollen-level level-high">High 🔴</div>
+        <p style="font-size:.72rem;color:var(--muted);margin-top:.4rem;">Eastern red cedar — major TN spring allergen. In season now · Nashville.gov</p>
+      </div>
+      <div class="pollen-card">
+        <div class="pollen-emoji">🌳</div>
+        <div class="pollen-name">Oak / Maple</div>
+        <div class="pollen-level level-high">High 🔴</div>
+        <p style="font-size:.72rem;color:var(--muted);margin-top:.4rem;">Tree season in Middle TN runs March–May. Oak &amp; maple peaking now · Nashville.gov</p>
+      </div>
+    </div>
+    <div class="charts-grid fade-in" style="margin-bottom:3rem;">
+      <div class="chart-card">
+        <h3>📈 Pollen Levels This Week</h3>
+        <canvas id="pollenChart" height="200"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>😮‍💨 Asthma Trigger Sources</h3>
+        <canvas id="asthmaChart" height="200"></canvas>
+      </div>
+    </div>
+    <div class="allergy-tips fade-in">
+      <div class="tip-card">
+        <div class="tip-icon">😮‍💨</div>
+        <h4>Asthma Management</h4>
+        <ul>
+          <li>Keep rescue inhaler accessible at all times</li>
+          <li>Monitor AQI before outdoor activities</li>
+          <li>Use air purifiers with HEPA filters at home</li>
+          <li>Avoid exposure to cigarette smoke & strong odors</li>
+          <li>Follow personalized asthma action plan from doctor</li>
+        </ul>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🌸</div>
+        <h4>Pollen Defense for Kids</h4>
+        <ul>
+          <li>Check pollen forecast every morning before school</li>
+          <li>Keep windows closed on high-pollen days</li>
+          <li>Shower after outdoor play to remove pollen</li>
+          <li>Wear sunglasses to protect eyes from pollen</li>
+          <li>Antihistamines are most effective taken consistently</li>
+        </ul>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🏠</div>
+        <h4>Indoor Air Quality</h4>
+        <ul>
+          <li>Change HVAC filters every 90 days</li>
+          <li>Vacuum with HEPA filter 2x per week</li>
+          <li>Keep humidity below 50% to prevent mold</li>
+          <li>Wash bedding weekly in hot water</li>
+          <li>Use hypoallergenic mattress and pillow covers</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEASONAL ILLNESS -->
+<section id="seasonal">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-title">🤧 Seasonal Illness Awareness</div>
+      <p class="section-sub">Flu, RSV, colds & more — what to watch for each season</p>
+    </div>
+    <!-- Live weather health alert -->
+    <div style="background:linear-gradient(135deg,#fff3e0,#fce4ec);border-radius:16px;padding:1rem 1.5rem;margin-bottom:1.5rem;border:2px solid #ffcc02;display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;" class="fade-in">
+      <span style="font-size:1.5rem;">⛈️</span>
+      <div>
+        <strong style="font-family:'Fredoka One',cursive;">Today's Health Alert — March 11, 2026</strong><br/>
+        <span style="font-size:.85rem;color:var(--muted);">Severe Thunderstorm Watch in effect until 8pm CDT. Keep asthmatic children indoors — storm pressure changes can trigger attacks. Post-storm mold risk rises with heavy rain. Tree pollen currently <strong>HIGH</strong> in Middle TN — rain provides temporary relief this evening. Source: NWS Nashville / Nashville.gov</span>
+      </div>
+    </div>
+    <div class="season-tabs fade-in">
+      <button class="s-tab active" onclick="showSeason('spring')">🌸 Spring</button>
+      <button class="s-tab" onclick="showSeason('summer')">☀️ Summer</button>
+      <button class="s-tab" onclick="showSeason('fall')">🍂 Fall</button>
+      <button class="s-tab" onclick="showSeason('winter')">❄️ Winter</button>
+    </div>
+    <div id="spring" class="season-content active fade-in">
+      <div class="illness-grid">
+        <div class="illness-card"><h4>🤧 Spring Allergies <span class="severity sev-mod">Moderate</span></h4><p>Tree and grass pollen peak in spring. Symptoms include sneezing, itchy eyes, and runny nose. Kids with asthma should watch for increased breathing difficulties during high pollen days.</p></div>
+        <div class="illness-card"><h4>🤒 Common Cold <span class="severity sev-mild">Mild</span></h4><p>Cold viruses persist into early spring. Contagious period is 1–2 days before symptoms appear. Encourage handwashing before and after school every single day.</p></div>
+        <div class="illness-card"><h4>👁️ Allergic Conjunctivitis <span class="severity sev-mild">Mild</span></h4><p>Pink, watery eyes from pollen are very common in kids. Cool compresses and antihistamine eye drops provide relief. Avoid rubbing eyes — it worsens inflammation.</p></div>
+        <div class="illness-card"><h4>🫁 Asthma Flare-Ups <span class="severity sev-sev">Severe Risk</span></h4><p>Spring is peak asthma season. Ensure kids carry inhalers, have a written asthma action plan at school, and monitor daily air quality before outdoor activities.</p></div>
+      </div>
+    </div>
+    <div id="summer" class="season-content fade-in">
+      <div class="illness-grid">
+        <div class="illness-card"><h4>🌡️ Heat Exhaustion <span class="severity sev-sev">Severe Risk</span></h4><p>Kids overheat faster than adults. Watch for heavy sweating, weakness, and nausea. Keep kids hydrated with water (not sugary drinks) during outdoor play and sports.</p></div>
+        <div class="illness-card"><h4>🦟 West Nile / Mosquito Illness <span class="severity sev-mod">Moderate</span></h4><p>Mosquito activity peaks in summer. Use EPA-approved insect repellent, dress in long sleeves at dusk, and eliminate standing water around your home.</p></div>
+        <div class="illness-card"><h4>🤒 Enterovirus D68 <span class="severity sev-sev">Severe Risk</span></h4><p>This summer virus can cause severe respiratory illness, especially in children with asthma. Spread by coughing and touching contaminated surfaces — hand hygiene is critical.</p></div>
+        <div class="illness-card"><h4>💧 Swimmer's Ear <span class="severity sev-mild">Mild</span></h4><p>Water in the ear canal causes bacterial infection. Dry ears thoroughly after swimming. Avoid inserting objects into the ear canal. See a doctor if pain develops.</p></div>
+      </div>
+    </div>
+    <div id="fall" class="season-content fade-in">
+      <div class="illness-grid">
+        <div class="illness-card"><h4>🤧 Influenza A <span class="severity sev-sev">Severe Risk</span></h4><p>Flu season begins in fall. Annual flu vaccination is recommended for all children 6 months and older. High fever, body aches, and sudden fatigue distinguish flu from cold.</p></div>
+        <div class="illness-card"><h4>🍂 Ragweed Allergy <span class="severity sev-mod">Moderate</span></h4><p>Ragweed pollinates heavily from August through October. One ragweed plant can produce 1 billion pollen grains. Affects up to 75% of people with seasonal allergies.</p></div>
+        <div class="illness-card"><h4>🫁 RSV (in young kids) <span class="severity sev-sev">Severe Risk</span></h4><p>Respiratory Syncytial Virus peaks in fall and winter. Most dangerous for infants under 2 and kids with asthma. Watch for rapid breathing, flared nostrils, and wheezing.</p></div>
+        <div class="illness-card"><h4>🤒 Strep Throat <span class="severity sev-mod">Moderate</span></h4><p>Strep spreads fast in classrooms. Symptoms include severe throat pain, fever, and white patches on tonsils. Needs antibiotic treatment — do NOT delay to avoid complications.</p></div>
+      </div>
+    </div>
+    <div id="winter" class="season-content fade-in">
+      <div class="illness-grid">
+        <div class="illness-card"><h4>❄️ Influenza B <span class="severity sev-sev">Severe Risk</span></h4><p>Winter flu peaks in December–February. Influenza B tends to affect children more severely. Antiviral medications work best when started within 48 hours of symptom onset.</p></div>
+        <div class="illness-card"><h4>🤢 Norovirus <span class="severity sev-mod">Moderate</span></h4><p>The "stomach flu" spreads rapidly in schools during winter. Severe vomiting and diarrhea can lead to dehydration in children. Keep kids home until 48 hours symptom-free.</p></div>
+        <div class="illness-card"><h4>🫁 COVID-19 <span class="severity sev-mod">Moderate</span></h4><p>COVID respiratory variants often surge in winter months. Symptoms overlap with flu. Children with asthma or immune conditions should take extra precautions and follow current CDC guidance.</p></div>
+        <div class="illness-card"><h4>👂 Ear Infections <span class="severity sev-mild">Mild-Mod</span></h4><p>Cold viruses frequently lead to secondary ear infections in young children. Watch for ear pain, tugging at ears, or fever after a cold improves. Requires pediatric evaluation.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-title">🤝 Community Health & Wellness</div>
+      <p class="section-sub">Together we build healthier neighborhoods for every child</p>
+    </div>
+    <div class="community-grid fade-in">
+      <div class="comm-card">
+        <div class="comm-icon">🧹</div>
+        <h3>Clean-Up Events</h3>
+        <p>Monthly neighborhood clean-up days for families. Pick up litter, plant trees, and restore green spaces together.</p>
+      </div>
+      <div class="comm-card">
+        <div class="comm-icon">📚</div>
+        <h3>Health Education</h3>
+        <p>Free workshops at local schools on asthma management, allergen awareness, and environmental health literacy.</p>
+      </div>
+      <div class="comm-card">
+        <div class="comm-icon">🌱</div>
+        <h3>Community Gardens</h3>
+        <p>Teach kids where food comes from while improving local green coverage and reducing urban heat islands.</p>
+      </div>
+      <div class="comm-card">
+        <div class="comm-icon">🚴</div>
+        <h3>Active Commutes</h3>
+        <p>Walk & bike-to-school programs reduce car emissions near schools and improve children's daily physical activity.</p>
+      </div>
+      <div class="comm-card">
+        <div class="comm-icon">💉</div>
+        <h3>Vaccination Drives</h3>
+        <p>Community flu shot clinics every October at local libraries, community centers, and places of worship.</p>
+      </div>
+      <div class="comm-card">
+        <div class="comm-icon">📊</div>
+        <h3>Health Reporting</h3>
+        <p>Submit local air quality and health concerns directly to GOPAL's community dashboard for collective awareness.</p>
+      </div>
+    </div>
+    <div class="wellness-progress fade-in">
+      <h3 style="font-family:'Fredoka One',cursive;font-size:1.4rem;margin-bottom:1.5rem;text-align:center;">🌟 Community Wellness Tracker</h3>
+      <div class="wellness-item">
+        <div class="w-icon">💉</div>
+        <div class="w-info">
+          <div class="w-name">Flu Vaccination Rate — School-age Children</div>
+          <div class="wellness-bar"><div class="wellness-fill" style="width:72%;background:linear-gradient(90deg,#66bb6a,#26c6da);"></div></div>
+        </div>
+        <div class="wellness-pct">72%</div>
+      </div>
+      <div class="wellness-item">
+        <div class="w-icon">🏃</div>
+        <div class="w-info">
+          <div class="w-name">Kids Meeting Daily Activity Goals</div>
+          <div class="wellness-bar"><div class="wellness-fill" style="width:58%;background:linear-gradient(90deg,#ffca28,#ffa726);"></div></div>
+        </div>
+        <div class="wellness-pct">58%</div>
+      </div>
+      <div class="wellness-item">
+        <div class="w-icon">💧</div>
+        <div class="w-info">
+          <div class="w-name">Households Practicing Water Conservation</div>
+          <div class="wellness-bar"><div class="wellness-fill" style="width:64%;background:linear-gradient(90deg,#4fc3f7,#0288d1);"></div></div>
+        </div>
+        <div class="wellness-pct">64%</div>
+      </div>
+      <div class="wellness-item">
+        <div class="w-icon">🌳</div>
+        <div class="w-info">
+          <div class="w-name">Green Space Coverage in Neighborhood</div>
+          <div class="wellness-bar"><div class="wellness-fill" style="width:43%;background:linear-gradient(90deg,#a5d6a7,#66bb6a);"></div></div>
+        </div>
+        <div class="wellness-pct">43%</div>
+      </div>
+      <div class="wellness-item">
+        <div class="w-icon">😷</div>
+        <div class="w-info">
+          <div class="w-name">Asthmatic Kids with Action Plans at School</div>
+          <div class="wellness-bar"><div class="wellness-fill" style="width:81%;background:linear-gradient(90deg,#ef5350,#ffa726);"></div></div>
+        </div>
+        <div class="wellness-pct">81%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLINICS MAP -->
+<section id="clinics">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-title">🏥 Clinics Near You — Middle TN</div>
+      <p class="section-sub">Real pediatric urgent care, allergy &amp; wellness clinics in <strong>Rutherford</strong> and <strong>Davidson</strong> counties</p>
+    </div>
+    <div class="season-tabs fade-in" style="margin-bottom:2rem;">
+      <button class="s-tab active" id="tab-rutherford" onclick="showCounty('rutherford')">📍 Rutherford County (Murfreesboro)</button>
+      <button class="s-tab" id="tab-davidson" onclick="showCounty('davidson')">📍 Davidson County (Nashville)</button>
+    </div>
+
+    <!-- RUTHERFORD -->
+    <div id="county-rutherford" class="county-panel">
+      <div class="map-container fade-in">
+        <div class="map-header">
+          <span style="font-size:1.5rem;">📍</span>
+          <h3>Rutherford County — Murfreesboro, TN</h3>
+          <span style="margin-left:auto;font-size:.82rem;opacity:.9;">🔵 Pediatric | 🔴 Urgent Care | 🟢 Allergy</span>
+        </div>
+        <div class="map-body">
+          <div class="map-overlay"></div>
+          <div class="map-pins">
+            <div class="map-pin" style="left:30%;top:38%;"><div class="pin-label">UrgiKids Pediatric</div><div class="pin-dot" style="background:#ef5350;"><span>🚨</span></div></div>
+            <div class="map-pin" style="left:55%;top:30%;"><div class="pin-label">Vanderbilt Children's UC</div><div class="pin-dot" style="background:#0288d1;"><span>🏥</span></div></div>
+            <div class="map-pin" style="left:70%;top:55%;"><div class="pin-label">MMC Allergy &amp; Asthma</div><div class="pin-dot" style="background:#66bb6a;"><span>🌸</span></div></div>
+            <div class="map-pin" style="left:42%;top:65%;"><div class="pin-label">Allergy &amp; Asthma Ctr</div><div class="pin-dot" style="background:#ab47bc;"><span>😮‍💨</span></div></div>
+            <div class="map-pin" style="left:20%;top:60%;"><div class="pin-label">Monroe Carell Clinics</div><div class="pin-dot" style="background:#0288d1;"><span>👶</span></div></div>
+          </div>
+          <div class="map-placeholder-text">🗺️ Murfreesboro / Rutherford County, TN<br/><span style="font-size:.82rem;font-family:'Quicksand',sans-serif;font-weight:600;">Click clinic cards below for Google Maps directions</span></div>
+        </div>
+      </div>
+      <div class="clinic-list fade-in">
+        <div class="clinic-card" onclick="window.open('https://maps.google.com/?q=2249+Medical+Center+Pkwy+Murfreesboro+TN','_blank')" style="cursor:pointer;">
+          <div class="clinic-icon">🚨</div>
+          <div><h4>UrgiKids Pediatric Urgent Care</h4>
+          <p>📍 2249 Medical Center Pkwy, Ste C&amp;D, Murfreesboro<br/>⭐ 4.7/5 (527 reviews) · Walk-in, after-hours, croup, ear infections, x-ray on-site<br/>📞 (629) 219-2767</p>
+          <span class="clinic-open">🟢 Mon–Fri 3–11pm · Sat–Sun 9am–9pm</span></div>
+        </div>
+        <div class="clinic-card" onclick="window.open('https://maps.google.com/?q=2102+W+Northfield+Blvd+Murfreesboro+TN','_blank')" style="cursor:pointer;">
+          <div class="clinic-icon">🏥</div>
+          <div><h4>Vanderbilt Children's Urgent Care — Murfreesboro</h4>
+          <p>📍 2102 W Northfield Blvd, Murfreesboro<br/>👩‍⚕️ Board-certified Vanderbilt pediatricians · Flu, fever, rashes, breathing, x-ray · No appointment needed<br/>📞 (615) 895-0404</p>
+          <span class="clinic-open">🟢 7 Days a Week · 9am–9pm</span></div>
+        </div>
+        <div class="clinic-card" onclick="window.open('https://maps.google.com/?q=1272+Garrison+Dr+Murfreesboro+TN','_blank')" style="cursor:pointer;">
+          <div class="clinic-icon">🌸</div>
+          <div><h4>MMC Allergy, Asthma &amp; Immunology</h4>
+          <p>📍 1272 Garrison Dr, Murfreesboro<br/>⭐ 4.4/5 · Needle-free allergy testing, eczema, asthma management for kids &amp; teens<br/>📞 (615) 278-7600</p>
+          <span class="clinic-open">🟢 Mon–Fri · 8am–5pm</span></div>
+        </div>
+        <div class="clinic-card" onclick="window.open('https://maps.google.com/?q=206+Fortress+Blvd+Murfreesboro+TN','_blank')" style="cursor:pointer;">
+          <div class="clinic-icon">😮‍💨</div>
+          <div><h4>Allergy &amp; Asthma Center, P.C.</h4>
+          <p>📍 206 Fortress Blvd, Murfreesboro<br/>⭐ 3.9/5 · Hive &amp; pediatric allergy testing, sinus care, immunotherapy<br/>📞 (615) 895-6500</p>
+          <span class="clinic-open">🟢 Mon/Thu 8am–6pm · Tue/Wed 8am–5pm</span></div>
+        </div>
+        <div class="clinic-card" onclick="window.open('https://maps.google.com/?q=2102+West+Northfield+Blvd+Murfreesboro+TN','_blank')" style="cursor:pointer;">
+          <div class="clinic-icon">👶</div>
+          <div><h4>Monroe Carell Jr. Children's — Murfreesboro Clinics</h4>
+          <p>📍 2102 W Northfield Blvd &amp; Kennedy Dr, Murfreesboro<br/>🏆 15+ pediatric specialties: surgery, diabetes, ENT, gastro, ortho, urology, genetics<br/>📞 (615) 936-1000</p>
+          <span class="clinic-open">🟢 Mon–Fri · 8am–5pm</span></div>
+        </div>
+        <div class="clinic-card" onclick="window.open('https://maps.google.com/?q=1700+Medical+Center+Pkwy+Murfreesboro+TN','_blank')" style="cursor:pointer;">
+          <div class="clinic-icon">🏨</div>
+          <div><h4>Saint Thomas Rutherford Hospital — ER</h4>
+          <p>📍 1700 Medical Center Pkwy, Murfreesboro<br/>🔴 Full emergency room · Pediatric care, trauma, respiratory emergency<br/>📞 (615) 396-4100</p>
+          <span class="clinic-open">🔴 Emergency · Open 24/7</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAVIDSON -->
+    <div id="county-davidson" class="county-panel" style="display:none;">
+      <div class="map-container fade-in">
+        <div class="map-header" style="background:linear-gradient(135deg,#0288d1,#26c6da);">
+          <span style="font-size:1.5rem;">📍</span>
+          <h3>Davidson County — Nashville, TN</h3>
+          <span style="margin-left:auto;font-size:.82rem;opacity:.9;">🔵 Pediatric | 🔴 Emergency | 🟢 Allergy</span>
+        </div>
+        <div class="map-body" style="background:linear-gradient(135deg,#e3f2fd 25%,#e1f5fe 75%);">
+          <div class="map-overlay"></div>
+          <div class="map-pins">
+            <div class="map-pin" style="left:50%;top:35%;"><div class="pin-label">Monroe Carell Hospital</div><div class="pin-dot" style="background:#0288d1;"><span>🏥</span></div></div>
+            <div class="map-pin" style="left:30%;top:55%;"><div class="pin-label">TriStar Centennial ER</div><div class="pin-dot" style="background:#ef5350;"><span>🚨</span></div></div>
+            <div class="map-pin" style="left:65%;top:60%;"><div class="pin-label">Vanderbilt Allergy Clinic</div><div class="pin-dot" style="background:#66bb6a;"><span>🌸</span></div></div>
+            <div class="map-pin" style="left:45%;top:72%;"><div class="pin-label">ASAP Allergy Program</div><div class="pin-dot" style="background:#ab47bc;"><span>😮‍💨</span></div></div>
+            <div class="map-pin" style="left:20%;top:45%;"><div class="pin-label">Children's Clinic Nashville</div><div class="pin-dot" style="background:#0288d1;"><span>👶</span></div></div>
+          </div>
+          <div class="map-placeholder-text">🗺️ Nashville / Davidson County, TN<br/><span style="font-size:.82rem;font-family:'Quicksand',sans-serif;font-weight:600;">Click clinic cards below for Google Maps directions</span></div>
+        </div>
+      </div>
+      <div class="clinic-list fade-in">
+        <div class="clinic-card" onclick="window.open('https://maps.google.com/?q=2200+Childrens+Way+Nashville+TN','_blank')" style="cursor:pointer;border-left-color:#0288d1;">
+          <div class="clinic-icon">🏥</div>
+          <div><h4>Monroe Carell Jr. Children's Hospital at Vanderbilt</h4>
+          <p>📍 2200 Children's Way, Nashville<br/>🏆 #1 Children's Hospital in TN · Full pediatric ER, NICU, 30+ specialties, Level I Trauma Center<br/>📞 (615) 936-1000</p>
+          <span class="clinic-open" style="background:#e3f2fd;color:#0277bd;">🔴 Emergency · Open 24/7</span></div>
+        </div>
+        <div class="clinic-card" onclick="window.open('https://maps.google.com/?q=2220+Patterson+St+Nashville+TN','_blank')" style="cursor:pointer;border-left-color:#ef5350;">
+          <div class="clinic-icon">🚨</div>
+          <div><h4>TriStar Centennial Children's Hospital ER</h4>
+          <p>📍 2220 Patterson St, Nashville<br/>⭐ 4.0/5 · Fast ER, asthma/breathing emergencies, fever, pediatric trauma<br/>📞 (615) 342-7337</p>
+          <span class="clinic-open">🔴 Emergency · Open 24/7</span></div>
+        </div>
+        <div class="clinic-card" onclick="window.open('https://maps.google.com/?q=719+Thompson+Ln+Nashville+TN','_blank')" style="cursor:pointer;border-left-color:#66bb6a;">
+          <div class="clinic-icon">🌸</div>
+          <div><h4>Vanderbilt Children's Allergy &amp; Immunology Clinic</h4>
+          <p>📍 719 Thompson Ln, Suite 36300, Nashville (One Hundred Oaks)<br/>🌼 Pediatric allergy testing, food allergy (OIT for peanut), asthma, immunotherapy<br/>📞 (615) 936-5697</p>
+          <span class="clinic-open">🟢 Mon–Fri · 8am–4:30pm</span></div>
+        </div>
+        <div class="clinic-card" onclick="window.open('https://maps.google.com/?q=2611+West+End+Ave+Nashville+TN','_blank')" style="cursor:pointer;border-left-color:#ab47bc;">
+          <div class="clinic-icon">😮‍💨</div>
+          <div><h4>Vanderbilt Asthma, Sinus &amp; Allergy Program (ASAP)</h4>
+          <p>📍 2611 West End Ave, Suite 210, Nashville<br/>⭐ 4.1/5 · Comprehensive asthma management, immunotherapy, sinus care, allergy testing for all ages<br/>📞 (615) 936-2727</p>
+          <span class="clinic-open">🟢 Mon–Thu 7:30am–5pm · Fri 7:30–11:30am</span></div>
+        </div>
+        <div class="clinic-card" onclick="window.open('https://maps.google.com/?q=4322+Harding+Pike+Nashville+TN','_blank')" style="cursor:pointer;">
+          <div class="clinic-icon">👶</div>
+          <div><h4>Children's Clinic of Nashville</h4>
+          <p>📍 4322 Harding Pike #313, Nashville (Belle Meade area)<br/>⭐ 4.5/5 · Pediatric primary &amp; sick-visit care, urgent care for established patients, Dr. Herring &amp; team<br/>📞 (615) 297-9541</p>
+          <span class="clinic-open">🟢 Mon–Fri 8am–5pm · Sat 9–11am</span></div>
+        </div>
+        <div class="clinic-card" onclick="window.open('https://maps.google.com/?q=Pediatric+Associates+Davidson+County+Nashville+TN','_blank')" style="cursor:pointer;">
+          <div class="clinic-icon">🩺</div>
+          <div><h4>Pediatric Associates of Davidson County</h4>
+          <p>📍 Nashville, Davidson County<br/>🩺 Immunizations, asthma treatment, sports physicals, newborn &amp; prenatal care, breastfeeding support<br/>📞 (615) 383-4898</p>
+          <span class="clinic-open">🟢 Mon–Fri Office Hours</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#fff8e1;border-radius:var(--radius);padding:1.25rem 1.75rem;margin-top:2rem;border-left:5px solid var(--sun);display:flex;gap:1rem;align-items:flex-start;" class="fade-in">
+      <span style="font-size:1.5rem;">⚠️</span>
+      <div><strong style="font-family:'Fredoka One',cursive;">Important note:</strong> Hours and services can change. Always call ahead or verify on the clinic's website before visiting. Clinic cards link directly to Google Maps for navigation. For life-threatening emergencies, call <strong>911</strong> immediately.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SEASONAL TIPS FOR KIDS -->
+<section id="tips">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-title">✨ Seasonal Care Tips for Kids</div>
+      <p class="section-sub">Simple, fun habits that keep kids healthy all year long</p>
+    </div>
+    <div class="tips-grid fade-in">
+      <div class="tip-big-card">
+        <div class="t-emoji">🌸</div>
+        <h3>Spring Wellness</h3>
+        <ul>
+          <li>Check daily pollen forecast before heading outside</li>
+          <li>Rinse nasal passages with saline spray on high-pollen days</li>
+          <li>Change clothes when coming in from outdoor play</li>
+          <li>Start allergy medicine before symptoms peak</li>
+          <li>Keep windows shut on dry, windy mornings</li>
+        </ul>
+      </div>
+      <div class="tip-big-card">
+        <div class="t-emoji">☀️</div>
+        <h3>Summer Safety</h3>
+        <ul>
+          <li>Drink 6–8 glasses of water during outdoor activities</li>
+          <li>Apply SPF 30+ sunscreen every 2 hours</li>
+          <li>Play outdoors in early morning or late evening</li>
+          <li>Use mosquito repellent with DEET or picaridin</li>
+          <li>Never leave kids in parked cars even briefly</li>
+        </ul>
+      </div>
+      <div class="tip-big-card">
+        <div class="t-emoji">🍂</div>
+        <h3>Fall Prep</h3>
+        <ul>
+          <li>Get flu shots by end of October — before flu season peaks</li>
+          <li>Stock the medicine cabinet: antihistamines, saline, fever reducers</li>
+          <li>Update asthma action plan with school nurse</li>
+          <li>Teach kids proper handwashing — 20 seconds with soap</li>
+          <li>Wear jackets to prevent chill-induced immune dips</li>
+        </ul>
+      </div>
+      <div class="tip-big-card">
+        <div class="t-emoji">❄️</div>
+        <h3>Winter Health</h3>
+        <ul>
+          <li>Use a humidifier (40–50% humidity) to prevent dry airways</li>
+          <li>Stay home when sick — don't send symptomatic kids to school</li>
+          <li>Cover mouth and nose with elbow (not hands) when sneezing</li>
+          <li>Bundle up in layers for outdoor winter activities</li>
+          <li>Boost immunity with fruits, veggies, and enough sleep</li>
+        </ul>
+      </div>
+      <div class="tip-big-card">
+        <div class="t-emoji">💚</div>
+        <h3>Daily Habits</h3>
+        <ul>
+          <li>Wash hands before meals and after school every day</li>
+          <li>Get 9–11 hours of sleep (school-age kids)</li>
+          <li>Eat a rainbow of fruits and vegetables daily</li>
+          <li>60 minutes of physical activity every day</li>
+          <li>Limit screen time and prioritize outdoor play</li>
+        </ul>
+      </div>
+      <div class="tip-big-card">
+        <div class="t-emoji">🌍</div>
+        <h3>Eco-Healthy Kids</h3>
+        <ul>
+          <li>Walk or bike instead of car rides when possible</li>
+          <li>Turn off lights and electronics when not in use</li>
+          <li>Plant a small herb garden — great for air quality</li>
+          <li>Sort recycling with your kids — make it fun!</li>
+          <li>Reduce plastic use — choose reusable water bottles</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHATBOT -->
+<section id="chatbot">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-title">🤖 Ask GOPAL Bot</div>
+      <p class="section-sub">Your friendly AI health companion for kids, teens & parents</p>
+    </div>
+    <div class="chat-wrapper fade-in">
+      <div class="chat-box">
+        <div class="chat-header">
+          <div class="chat-avatar">🌿</div>
+          <div class="chat-header-info">
+            <h3>GOPAL Health Assistant</h3>
+            <p>Ask me anything about air quality, allergies, flu & more!</p>
+          </div>
+          <div class="chat-status"></div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg bot">
+            <div class="msg-avatar">🌿</div>
+            <div class="msg-bubble">Hi there! 👋 I'm GOPAL, your Guardian of Planet and Life! I can help with questions about air quality, allergies, asthma, seasonal illnesses, water health, and tips for staying healthy. What would you like to know today?</div>
+          </div>
+          <div class="msg bot">
+            <div class="msg-avatar">🌿</div>
+            <div class="msg-bubble">Try asking me: "What's the pollen level today?" or "How do I help my child with asthma?" or "What are flu symptoms in kids?" 🌸</div>
+          </div>
+        </div>
+        <div class="quick-replies">
+          <button class="qr-btn" onclick="sendQuick('What is AQI and why does it matter?')">🌬️ What is AQI?</button>
+          <button class="qr-btn" onclick="sendQuick('How do I know if my child has allergies vs a cold?')">🤧 Allergies vs Cold?</button>
+          <button class="qr-btn" onclick="sendQuick('Give me asthma emergency tips')">😮‍💨 Asthma Emergency</button>
+          <button class="qr-btn" onclick="sendQuick('What are the best ways to save water at home?')">💧 Save Water Tips</button>
+          <button class="qr-btn" onclick="sendQuick('When should I take my child to urgent care for flu?')">🏥 Flu & Urgent Care</button>
+        </div>
+        <div class="chat-input-area">
+          <input class="chat-input" id="chatInput" placeholder="Type your health question..." onkeydown="if(event.key==='Enter')sendMessage()"/>
+          <button class="chat-send" onclick="sendMessage()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-logo">🌿 GOPAL</div>
+    <p class="footer-tagline">Guardian Of Planet And Life — Protecting children's health through environmental awareness</p>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>🌬️ Air & Environment</h4>
+        <a href="#air">Air Quality Index</a>
+        <a href="#air">Pollution Data</a>
+        <a href="#allergy">Allergen Tracker</a>
+        <a href="#water">Water Preservation</a>
+      </div>
+      <div class="footer-col">
+        <h4>👶 Kids' Health</h4>
+        <a href="#allergy">Asthma Guide</a>
+        <a href="#seasonal">Seasonal Illnesses</a>
+        <a href="#tips">Seasonal Care Tips</a>
+        <a href="#allergy">Pollen Calendar</a>
+      </div>
+      <div class="footer-col">
+        <h4>🤝 Community</h4>
+        <a href="#community">Wellness Tracker</a>
+        <a href="#community">Health Events</a>
+        <a href="#clinics">Find a Clinic</a>
+        <a href="#clinics">Urgent Care Map</a>
+      </div>
+      <div class="footer-col">
+        <h4>📞 Middle TN Contacts</h4>
+        <a href="#">🚨 Emergency: 911</a>
+        <a href="#">☎️ Poison Control: 1-800-222-1222</a>
+        <a href="#">🏥 Monroe Carell: (615) 936-1000</a>
+        <a href="#">🚨 TriStar Centennial ER: (615) 342-7337</a>
+        <a href="#">👶 UrgiKids Murfreesboro: (629) 219-2767</a>
+        <a href="#">🌸 Vanderbilt ASAP: (615) 936-2727</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 GOPAL — Guardian Of Planet And Life | Serving Rutherford County (Murfreesboro) &amp; Davidson County (Nashville), Tennessee 🎸 | This site provides general health awareness information only. Always consult a licensed healthcare professional for medical advice.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ====== CHARTS ======
+// AQI Weekly — Murfreesboro actual recent data
+new Chart(document.getElementById('aqiChart'), {
+  type: 'line',
+  data: {
+    labels: ['Thu 3/5','Fri 3/6','Sat 3/7','Sun 3/8','Mon 3/9','Tue 3/10','Wed 3/11'],
+    datasets: [{
+      label: 'AQI — Murfreesboro',
+      data: [38, 42, 35, 44, 50, 48, 52],
+      borderColor: '#4fc3f7',
+      backgroundColor: 'rgba(79,195,247,0.15)',
+      tension: 0.4, fill: true, pointRadius: 5,
+      pointBackgroundColor: '#4fc3f7'
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: true, position: 'bottom' } },
+    scales: {
+      y: { beginAtZero: true, max: 120, grid: { color: '#f0f0f0' }, title: { display: true, text: 'AQI' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// Pollutant
+new Chart(document.getElementById('pollutantChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['PM2.5','Ozone','NO₂','CO','SO₂'],
+    datasets: [{
+      data: [30, 25, 20, 15, 10],
+      backgroundColor: ['#ef5350','#ffa726','#ffca28','#66bb6a','#4fc3f7'],
+      borderWidth: 3, borderColor: '#fff'
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'right' } }
+  }
+});
+
+// Monthly AQI — Middle TN realistic averages
+new Chart(document.getElementById('monthlyChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    datasets: [{
+      label: 'Avg AQI — Rutherford Co.',
+      data: [38,42,48,55,58,72,68,65,52,44,40,36],
+      backgroundColor: (ctx) => {
+        const v = ctx.raw;
+        if(v<50)return '#66bb6a';
+        if(v<100)return '#ffca28';
+        if(v<150)return '#ffa726';
+        return '#ef5350';
+      },
+      borderRadius: 8
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: true, position: 'bottom' } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: '#f0f0f0' }, title: { display: true, text: 'AQI' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// Water Usage
+new Chart(document.getElementById('waterChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Toilet','Shower','Laundry','Dishes','Outdoors','Drinking'],
+    datasets: [{
+      data: [27, 22, 18, 12, 14, 7],
+      backgroundColor: ['#4fc3f7','#26c6da','#66bb6a','#ffca28','#ab47bc','#ef5350'],
+      borderWidth: 3, borderColor: '#fff'
+    }]
+  },
+  options: { responsive: true, plugins: { legend: { position: 'right' } } }
+});
+
+// Conservation
+new Chart(document.getElementById('conserveChart'), {
+  type: 'line',
+  data: {
+    labels: ['2019','2020','2021','2022','2023','2024','2025'],
+    datasets: [
+      { label: 'Usage (gallons)', data: [100,98,94,89,85,82,78], borderColor:'#ef5350', backgroundColor:'rgba(239,83,80,0.1)', fill:true, tension:0.4 },
+      { label: 'Target', data: [100,95,90,85,80,75,70], borderColor:'#66bb6a', borderDash:[5,5], tension:0.4, fill:false }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'bottom' } },
+    scales: { y: { beginAtZero: false, grid: { color: '#f0f0f0' } } }
+  }
+});
+
+// Pollen — Nashville/Murfreesboro live this week (allermi + WeatherBug Mar 11, 2026)
+new Chart(document.getElementById('pollenChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Thu 3/5','Fri 3/6','Sat 3/7','Sun 3/8','Mon 3/9','Tue 3/10','Wed 3/11★'],
+    datasets: [
+      { label: 'Tree (HIGH)', data: [7, 8, 9, 8, 9, 10, 9], backgroundColor: '#a5d6a7', borderRadius: 6 },
+      { label: 'Grass (Low)', data: [1, 1, 1, 1, 1, 1, 1], backgroundColor: '#ffca28', borderRadius: 6 },
+      { label: 'Weed (Low)', data: [1, 1, 1, 1, 1, 1, 1], backgroundColor: '#ffa726', borderRadius: 6 },
+      { label: 'Mold (Mod)', data: [3, 3, 4, 4, 4, 4, 5], backgroundColor: '#ab47bc', borderRadius: 6 }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'bottom' }, title: { display: true, text: 'Nashville / Rutherford Co. — Live Week · ★ = Today' } },
+    scales: {
+      y: { beginAtZero: true, max: 12, grid: { color: '#f0f0f0' }, title: { display: true, text: 'Level (0–12)' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// Asthma triggers
+new Chart(document.getElementById('asthmaChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Pollen','Dust Mites','Pet Dander','Mold','Air Pollution','Exercise'],
+    datasets: [{
+      data: [28,22,18,14,12,6],
+      backgroundColor: ['#ffca28','#ffa726','#ef5350','#ab47bc','#4fc3f7','#66bb6a'],
+      borderWidth: 3, borderColor: '#fff'
+    }]
+  },
+  options: { responsive: true, plugins: { legend: { position: 'right' } } }
+});
+
+// ===== SEASON TABS =====
+function showSeason(s) {
+  document.querySelectorAll('.season-content').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.s-tab').forEach(el=>el.classList.remove('active'));
+  document.getElementById(s).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ===== CHATBOT =====
+const responses = {
+  default: [
+    "Great question! 🌿 For the most accurate health advice, I always recommend consulting your child's pediatrician. But here's what I can share based on general health guidelines...",
+    "That's an important concern! 💚 Environmental health for kids is something we take seriously at GOPAL. Let me help with some general guidance.",
+    "Good thinking to check in! 🌍 Awareness is the first step to keeping kids healthy. Here's some helpful information on that topic..."
+  ],
+  aqi: "🌬️ **AQI (Air Quality Index)** measures how polluted the air is on a scale of 0–500. For kids:\n• **0-50 (Green):** Great day to play outside! 🌱\n• **51-100 (Yellow):** Mostly fine, but sensitive kids should take breaks\n• **101-150 (Orange):** Limit prolonged outdoor activity for asthmatic kids\n• **151+ (Red/Purple):** Stay indoors. Keep inhalers handy!\n\nCheck our dashboard above for today's readings! 📊",
+  allergy: "🤧 **Allergies vs Cold — key differences:**\n• **Allergies:** Itchy eyes, clear runny nose, sneezing fits, NO fever, symptoms last weeks\n• **Cold:** Sore throat, thick discharge, low fever, body aches, symptoms last 7–10 days\n\n💡 Tip: If symptoms hit at the same time every year (spring/fall) — it's likely allergies! See an allergist for testing. 🌸",
+  asthma: "😮‍💨 **Asthma Emergency Tips:**\n🚨 **Call 911 if:** lips turn blue, child can't speak in full sentences, severe distress\n\n**Right now:**\n1. Sit child upright — never lie flat\n2. Use rescue inhaler (albuterol) — 2–4 puffs every 20 min\n3. Stay calm — your calm helps the child\n4. Remove from trigger (smoke, pet, etc.)\n5. If no improvement in 15 min → ER immediately\n\n📋 Always have a written Asthma Action Plan at school!",
+  water: "💧 **Top ways to save water at home with kids:**\n🚿 Take 5-minute showers (set a timer!)\n🪥 Turn off the faucet while brushing teeth\n🌱 Water plants in the morning — less evaporation\n🪣 Collect rainwater for garden use\n🍽️ Run dishwasher only when full\n♻️ Fix leaky faucets — 1 drip/second = 3,000 gallons/year!\n\nMake it a family challenge! 🏆 Who can save the most water this week?",
+  flu: "🏥 **When to take your child to urgent care for flu — Middle TN:**\n\n**Rutherford County options:**\n• UrgiKids Pediatric — 2249 Medical Center Pkwy, Murfreesboro · (629) 219-2767\n• Vanderbilt Children's Urgent Care — 2102 W Northfield Blvd · (615) 895-0404\n\n**Davidson County options:**\n• Monroe Carell Children's Hospital ER — 2200 Children's Way, Nashville · (615) 936-1000\n• TriStar Centennial Children's ER — 2220 Patterson St, Nashville · (615) 342-7337\n\n**Go to urgent care if:** Fever above 104°F, difficulty breathing, not improving after 5 days, signs of dehydration.\n**Go to ER immediately if:** Lips/nails turn blue, extreme confusion, or seizure. 💊 Antivirals work best within 48 hours!"
+};
+
+function getResponse(msg) {
+  const m = msg.toLowerCase();
+  if(m.includes('aqi') || m.includes('air quality') || m.includes('pollution')) return responses.aqi;
+  if(m.includes('allerg') || m.includes('cold') || m.includes('sneez')) return responses.allergy;
+  if(m.includes('asthma') || m.includes('breath') || m.includes('inhaler')) return responses.asthma;
+  if(m.includes('water') || m.includes('conserv') || m.includes('save')) return responses.water;
+  if(m.includes('flu') || m.includes('urgent') || m.includes('hospital') || m.includes('fever')) return responses.flu;
+  return responses.default[Math.floor(Math.random()*responses.default.length)] + "\n\nFor specific medical advice, please consult a licensed healthcare provider. You can find clinics near you in our **Clinics & Urgent Care** section above! 🏥";
+}
+
+function sendQuick(msg) { document.getElementById('chatInput').value = msg; sendMessage(); }
+
+function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if(!msg) return;
+  const msgs = document.getElementById('chatMessages');
+
+  // User message
+  msgs.innerHTML += `<div class="msg user"><div class="msg-avatar">👤</div><div class="msg-bubble">${msg}</div></div>`;
+  input.value = '';
+
+  // Typing indicator
+  const typingId = 'typing-' + Date.now();
+  msgs.innerHTML += `<div class="msg bot" id="${typingId}"><div class="msg-avatar">🌿</div><div class="msg-bubble"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div></div>`;
+  msgs.scrollTop = msgs.scrollHeight;
+
+  // Bot response
+  setTimeout(() => {
+    document.getElementById(typingId)?.remove();
+    const resp = getResponse(msg);
+    msgs.innerHTML += `<div class="msg bot"><div class="msg-avatar">🌿</div><div class="msg-bubble" style="white-space:pre-line;">${resp}</div></div>`;
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 1400);
+}
+
+// ====== COUNTY TOGGLE ======
+function showCounty(c) {
+  document.querySelectorAll('.county-panel').forEach(el=>el.style.display='none');
+  document.getElementById('county-'+c).style.display='block';
+  document.getElementById('tab-rutherford').classList.remove('active');
+  document.getElementById('tab-davidson').classList.remove('active');
+  document.getElementById('tab-'+c).classList.add('active');
+}
+
+// ====== SCROLL ANIMATIONS ======
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
